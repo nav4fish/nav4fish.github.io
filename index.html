@@ -15,7 +15,7 @@
   p { font-size: 17px; line-height: 1.6; margin: 6px auto; max-width: 560px; }
   .l button { background: transparent; border: 1px solid #67e8f9; color: #cffafe; border-radius: 20px; padding: 8px 14px; margin: 4px; font-size: 15px; cursor: pointer; } .l .on { background: #67e8f9; color: #031b3a; font-weight: 700; }
   .b a { display: inline-block; background: #f97316; color: #fff; text-decoration: none; font-weight: 700; border-radius: 26px; padding: 13px 26px; margin: 18px 6px 8px; font-size: 17px; }
-  .f a { color: #cffafe; margin: 0 9px; } .f { margin-top: 26px; font-size: 15px; } .o { color: #a9c1da; font-size: 14px; }
+  .f a { color: #cffafe; margin: 0 9px; } .f { margin-top: 26px; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -27,17 +27,16 @@
   <p class="b"><a href="/join/" id="j"></a></p>
   <p class="l" id="l" dir="ltr"></p>
   <p class="f"><a href="/privacy/" id="pr"></a><a href="/terms/" id="te"></a><a href="https://www.youtube.com/@nav4fish">YouTube</a><a href="https://www.instagram.com/nav4fish/">Instagram</a><a href="https://www.tiktok.com/@nav4fish">TikTok</a><a href="mailto:nav4fish@gmail.com" dir="ltr">nav4fish@gmail.com</a></p>
-  <p class="o" id="o"></p>
 <script>
 const T = {
-  he: { n: "עברית", m: "לנווט. למצוא. לדוג.", s: "כל הים באפליקציה אחת", d: "ניווט, מזג אוויר וים, יומן תפיסות, סונר ובטיחות לסירות קטנות. בחינם, לאנדרואיד.", j: "להצטרף לבודקים", pr: "פרטיות", te: "תנאי שימוש", o: "Nav4Fish נקראה עד דצמבר 2026 בשם Hookpoint." },
-  en: { n: "English", m: "Navigate. Find. Fish.", s: "The whole sea in one app", d: "Navigation, sea weather, a catch log, sonar and safety for small boats. Free, for Android.", j: "Join the testers", pr: "Privacy", te: "Terms", o: "Nav4Fish was called Hookpoint until December 2026." },
-  ar: { n: "العربية", m: "أبحر. اعثر. اصطد.", s: "البحر كله في تطبيق واحد", d: "ملاحة وطقس البحر وسجل صيد وسونار وأمان للقوارب الصغيرة. مجاني، لأندرويد.", j: "انضم إلى المختبرين", pr: "الخصوصية", te: "الشروط", o: "كان اسم Nav4Fish حتى ديسمبر 2026: Hookpoint." },
-  ru: { n: "Русский", m: "Плыви. Находи. Лови.", s: "Всё море в одном приложении", d: "Навигация, морская погода, журнал уловов, эхолот и безопасность для небольших лодок. Бесплатно, для Android.", j: "Стать тестировщиком", pr: "Конфиденциальность", te: "Условия", o: "До декабря 2026 года Nav4Fish называлось Hookpoint." }
+  he: { n: "עברית", m: "לנווט. למצוא. לדוג.", s: "כל הים באפליקציה אחת", d: "ניווט, מזג אוויר וים, יומן תפיסות, סונר ובטיחות לסירות קטנות. בחינם, לאנדרואיד.", j: "להצטרף לבודקים", pr: "פרטיות", te: "תנאי שימוש" },
+  en: { n: "English", m: "Navigate. Find. Fish.", s: "The whole sea in one app", d: "Navigation, sea weather, a catch log, sonar and safety for small boats. Free, for Android.", j: "Join the testers", pr: "Privacy", te: "Terms" },
+  ar: { n: "العربية", m: "أبحر. اعثر. اصطد.", s: "البحر كله في تطبيق واحد", d: "ملاحة وطقس البحر وسجل صيد وسونار وأمان للقوارب الصغيرة. مجاني، لأندرويد.", j: "انضم إلى المختبرين", pr: "الخصوصية", te: "الشروط" },
+  ru: { n: "Русский", m: "Плыви. Находи. Лови.", s: "Всё море в одном приложении", d: "Навигация, морская погода, журнал уловов, эхолот и безопасность для небольших лодок. Бесплатно, для Android.", j: "Стать тестировщиком", pr: "Конфиденциальность", te: "Условия" }
 };
 function show(k) {
   const t = T[k]; document.documentElement.lang = k; document.documentElement.dir = k === "he" || k === "ar" ? "rtl" : "ltr";
-  for (const i of ["m", "s", "d", "j", "pr", "te", "o"]) document.getElementById(i).textContent = t[i];
+  for (const i of ["m", "s", "d", "j", "pr", "te"]) document.getElementById(i).textContent = t[i];
   document.getElementById("l").replaceChildren(...Object.keys(T).map(x => { const b = document.createElement("button"); b.textContent = T[x].n; b.className = x === k ? "on" : ""; b.onclick = () => show(x); return b; }));
 }
 const l = (navigator.language || "en").slice(0, 2).replace("iw", "he"); show(T[l] ? l : "en");
