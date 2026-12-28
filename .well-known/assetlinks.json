@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.yaronel.perfectfisherman",
+      "sha256_cert_fingerprints": [
+        "F9:07:1B:7A:AC:C5:83:01:4D:24:EA:95:0B:B3:D9:69:4D:C5:6D:3E:8B:56:F2:58:6F:B1:E8:50:70:5F:87:EE",
+        "92:88:B4:54:D1:65:F7:9A:67:B6:A8:6E:AF:CF:B5:85:5E:33:58:4A:97:49:AD:70:10:0D:10:1E:C5:80:1C:1D"
+      ]
+    }
+  }
+]
