@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nav4Fish – Join the testers</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0b1b2e; color: #e8f1fb; margin: 0; padding: 24px 18px 40px; }
+  main { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 8px 0 6px; text-align: center; }
+  .sub { color: #a9c1da; text-align: center; margin: 0 0 18px; line-height: 1.5; }
+  .langs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+  .langs button { background: transparent; color: #e8f1fb; border: 1px solid #38bdf8; border-radius: 999px; padding: 6px 14px; font-size: 15px; cursor: pointer; }
+  .langs button.on { background: #0284c7; border-color: #fff; }
+  .step { background: #12263d; border: 1px solid #1f3b5a; border-radius: 14px; padding: 14px 16px; margin: 12px 0; line-height: 1.55; }
+  .step b.n { display: inline-block; min-width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: #0284c7; margin-inline-end: 8px; }
+  a.btn { display: block; text-align: center; background: #22c55e; color: #052e16; font-weight: 700; text-decoration: none; border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 17px; }
+  .note { color: #a9c1da; font-size: 14px; line-height: 1.5; }
+  .mail { direction: ltr; unicode-bidi: isolate; color: #7dd3fc; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/logo.png" alt="" style="display:block;margin:0 auto 6px;width:84px;border-radius:20px"><h1>Nav4Fish</h1>
+  <p class="sub" id="sub"></p>
+  <div class="langs" id="langs"></div>
+  <div id="content"></div>
+</main>
+<script>
+// Links in one place: change them here only
+const GROUP = "https://groups.google.com/g/hookpoint-testers";
+const TEST = "https://play.google.com/apps/testing/com.yaronel.perfectfisherman";
+const STORE = "https://play.google.com/store/apps/details?id=com.yaronel.perfectfisherman";
+const MAIL = "nav4fish@gmail.com";
+
+const T = {
+  he: { dir: "rtl", name: "עברית",
+    sub: "אפליקציית ניווט ודייג לסירות קטנות. חינם. מחפשים בודקים בכל העולם.",
+    s1: "שלחו בקשת הצטרפות לקבוצת הבודקים (חשבון Google רגיל של מבוגר). כדאי לכתוב בבקשה מאיפה אתם ואיזו סירה יש לכם. אנחנו מאשרים כל בקשה בדרך כלל תוך יום, ו-Google שולחת לכם מייל כשאושרתם.", b1: "בקשת הצטרפות",
+    s2: "אחרי האישור: פתחו את קישור הבדיקה ולחצו \"להיות בודק\".", b2: "קישור הבדיקה",
+    s3: "התקינו את Nav4Fish מ-Google Play. העדכונים מגיעים לבד.", b3: "פתיחה ב-Google Play",
+    s4: "תמיכה ולוגים: באפליקציה ← הגדרות ← 🛠️ פתרון תקלות ← \"📧 שלח לתמיכה\". המייל נפתח עם היומן מצורף, וכלום לא נשלח בלי שתלחצו \"שלח\". שאלות: ",
+    n: "צריך טלפון Android. חשבון ילד (Family Link) לא יכול להצטרף לבדיקה. ההתקנה ב-Play יכולה להופיע כמה דקות אחרי ההצטרפות." },
+  en: { dir: "ltr", name: "English",
+    sub: "Navigation and fishing app for small boats. Free. Looking for testers worldwide.",
+    s1: "Ask to join the testers group (a regular adult Google account). In the request, tell us where you are from and what boat you have. We usually approve within a day, and Google emails you once you are in.", b1: "Ask to join",
+    s2: "After approval: open the testing link and tap \"Become a tester\".", b2: "Testing link",
+    s3: "Install Nav4Fish from Google Play. Updates arrive by themselves.", b3: "Open in Google Play",
+    s4: "Support and logs: in the app → Settings → 🛠️ Troubleshooting → \"📧 Send to support\". Your mail app opens with the log attached; nothing is sent until you tap Send. Questions: ",
+    n: "You need an Android phone. Child accounts (Family Link) can't join testing. The Play install may appear a few minutes after joining." },
+  ar: { dir: "rtl", name: "العربية",
+    sub: "تطبيق ملاحة وصيد للقوارب الصغيرة. مجاني. نبحث عن مختبرين من كل العالم.",
+    s1: "أرسل طلب انضمام إلى مجموعة المختبرين (حساب Google عادي لشخص بالغ). اكتب في الطلب من أين أنت وما نوع قاربك. نوافق عادةً خلال يوم، وتصلك رسالة من Google عند الموافقة.", b1: "طلب الانضمام",
+    s2: "بعد الموافقة: افتح رابط الاختبار واضغط \"أصبح مختبِرًا\".", b2: "رابط الاختبار",
+    s3: "ثبّت Nav4Fish من Google Play. التحديثات تصل تلقائيًا.", b3: "فتح في Google Play",
+    s4: "الدعم والسجلات: في التطبيق ← الإعدادات ← 🛠️ حل المشكلات ← \"📧 أرسل إلى الدعم\". يفتح البريد مع السجل مرفقًا، ولا يُرسل شيء حتى تضغط إرسال. أسئلة: ",
+    n: "تحتاج إلى هاتف Android. حسابات الأطفال (Family Link) لا يمكنها الانضمام. قد يظهر التثبيت في Play بعد بضع دقائق من الانضمام." },
+  ru: { dir: "ltr", name: "Русский",
+    sub: "Навигация и рыбалка для небольших лодок. Бесплатно. Ищем тестировщиков по всему миру.",
+    s1: "Отправьте заявку в группу тестировщиков (обычный аккаунт Google взрослого). Напишите в заявке, откуда вы и какая у вас лодка. Обычно мы одобряем в течение дня, и Google пришлёт письмо, когда вас примут.", b1: "Подать заявку",
+    s2: "После одобрения: откройте ссылку тестирования и нажмите «Стать тестировщиком».", b2: "Ссылка тестирования",
+    s3: "Установите Nav4Fish из Google Play. Обновления приходят сами.", b3: "Открыть в Google Play",
+    s4: "Поддержка и логи: в приложении → Настройки → 🛠️ Устранение неполадок → «📧 Отправить в поддержку». Откроется почта с приложенным журналом; ничего не отправится, пока вы не нажмёте «Отправить». Вопросы: ",
+    n: "Нужен телефон Android. Детские аккаунты (Family Link) не могут участвовать. Установка в Play может появиться через несколько минут после вступления." }
+};
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c])); }
+function show(code) {
+  const t = T[code] || T.en;
+  document.documentElement.lang = code; document.documentElement.dir = t.dir;
+  document.getElementById("sub").textContent = t.sub;
+  const step = (n, text, label, url) => `<div class="step"><b class="n">${n}</b>${esc(text)}${url ? `<a class="btn" href="${url}" target="_blank" rel="noopener">${esc(label)}</a>` : ""}</div>`;
+  document.getElementById("content").innerHTML =
+    step(1, t.s1, t.b1, GROUP) + step(2, t.s2, t.b2, TEST) + step(3, t.s3, t.b3, STORE) +
+    `<div class="step"><b class="n">4</b>${esc(t.s4)}<a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>` +
+    `<p class="note">${esc(t.n)}</p>`;
+  document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.l === code));
+}
+const langs = document.getElementById("langs");
+Object.keys(T).forEach(k => { const b = document.createElement("button"); b.textContent = T[k].name; b.dataset.l = k; b.onclick = () => show(k); langs.appendChild(b); });
+// ?l=ar in a video description opens that language; otherwise the phone's language, else English
+const asked = new URLSearchParams(location.search).get("l");
+const phone = (navigator.language || "en").slice(0, 2).toLowerCase().replace("iw", "he");
+show(T[asked] ? asked : (T[phone] ? phone : "en"));
+</script>
+</body>
+</html>
