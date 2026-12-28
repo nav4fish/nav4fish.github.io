@@ -2,12 +2,7 @@
   "version": 1,
   "about": "Links the Nav4Fish app reads at start (once a day). videoGuides: app language code -> YouTube playlist id. A language without an entry opens the channel.",
   "channel": "https://www.youtube.com/@nav4fish",
-  "videoGuides": {
-    "he": "PLbPfxmdYAsq8",
-    "en": "PLM3wWcGHBUfc",
-    "ar": "PLd3MFOxTZ02I",
-    "ru": "PLBOl0LN1LxQE"
-  },
+  "videoGuides": {},
   "social": {
     "youtube": "https://www.youtube.com/@nav4fish",
     "instagram": "https://www.instagram.com/nav4fish/",
