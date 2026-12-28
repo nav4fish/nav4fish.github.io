@@ -1,27 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nav4Fish</title>
-<meta name="description" content="Nav4Fish: navigation, fishing and safety at sea for small boats.">
-<link rel="icon" href="logo.png">
+<meta name="description" content="Nav4Fish: the whole sea in one app. Navigation, sea weather, fishing and safety for small boats.">
+<link rel="icon" href="/logo.png">
 <style>
-  body { font-family: system-ui, sans-serif; background: #031b3a; color: #e8f1fb; margin: 0; padding: 32px 20px; text-align: center; }
-  img { width: 180px; height: 180px; border-radius: 50%; }
-  h1 { font-size: 30px; margin: 16px 0 6px; }
-  p { color: #b8eef6; font-size: 17px; line-height: 1.6; margin: 6px 0; }
-  .soon { color: #6fdced; font-weight: bold; margin-top: 18px; }
+  body { font-family: 'Segoe UI', Arial, 'Noto Sans Hebrew', 'Noto Sans Arabic', system-ui, sans-serif; background: linear-gradient(160deg, #0a4d8c, #031b3a 70%); background-attachment: fixed; color: #e8f1fb; margin: 0; padding: 32px 20px 48px; text-align: center; min-height: 100vh; box-sizing: border-box; }
+  img { width: 150px; height: 150px; border-radius: 34px; }
+  h1 { font-size: 40px; margin: 14px 0 0; color: #fff; } h1 b { color: #67e8f9; }
+  .m { color: #cffafe; font-weight: 700; font-size: 18px; margin: 4px auto 18px; }
+  .s { font-size: 26px; font-weight: 700; color: #fff; margin: 0 auto 6px; }
+  p { font-size: 17px; line-height: 1.6; margin: 6px auto; max-width: 560px; }
+  .l button { background: transparent; border: 1px solid #67e8f9; color: #cffafe; border-radius: 20px; padding: 8px 14px; margin: 4px; font-size: 15px; cursor: pointer; } .l .on { background: #67e8f9; color: #031b3a; font-weight: 700; }
+  .b a { display: inline-block; background: #f97316; color: #fff; text-decoration: none; font-weight: 700; border-radius: 26px; padding: 13px 26px; margin: 18px 6px 8px; font-size: 17px; }
+  .f a { color: #cffafe; margin: 0 9px; } .f { margin-top: 26px; font-size: 15px; } .o { color: #a9c1da; font-size: 14px; }
 </style>
 </head>
 <body>
-  <img src="logo.png" alt="Nav4Fish">
-  <h1>Nav4Fish</h1>
-  <p dir="rtl">ניווט, דיג ובטיחות בים לסירות קטנות</p>
-  <p>Navigation, fishing and safety at sea for small boats</p>
-  <p dir="rtl">ملاحة وصيد وأمان في البحر للقوارب الصغيرة</p>
-  <p>Навигация, рыбалка и безопасность в море для небольших лодок</p>
-  <p class="soon" dir="rtl">בקרוב</p>
-  <p class="soon">Coming soon</p>
+  <img src="/logo.png" alt="Nav4Fish">
+  <h1 dir="ltr">Nav<b>4</b>Fish</h1>
+  <p class="m" id="m"></p>
+  <p class="s" id="s"></p>
+  <p id="d"></p>
+  <p class="b"><a href="/join/" id="j"></a></p>
+  <p class="l" id="l" dir="ltr"></p>
+  <p class="f"><a href="/privacy/" id="pr"></a><a href="/terms/" id="te"></a><a href="https://www.youtube.com/@nav4fish">YouTube</a><a href="https://www.instagram.com/nav4fish/">Instagram</a><a href="https://www.tiktok.com/@nav4fish">TikTok</a><a href="mailto:nav4fish@gmail.com" dir="ltr">nav4fish@gmail.com</a></p>
+  <p class="o" id="o"></p>
+<script>
+const T = {
+  he: { n: "עברית", m: "לנווט. למצוא. לדוג.", s: "כל הים באפליקציה אחת", d: "ניווט, מזג אוויר וים, יומן תפיסות, סונר ובטיחות לסירות קטנות. בחינם, לאנדרואיד.", j: "להצטרף לבודקים", pr: "פרטיות", te: "תנאי שימוש", o: "Nav4Fish נקראה עד דצמבר 2026 בשם Hookpoint." },
+  en: { n: "English", m: "Navigate. Find. Fish.", s: "The whole sea in one app", d: "Navigation, sea weather, a catch log, sonar and safety for small boats. Free, for Android.", j: "Join the testers", pr: "Privacy", te: "Terms", o: "Nav4Fish was called Hookpoint until December 2026." },
+  ar: { n: "العربية", m: "أبحر. اعثر. اصطد.", s: "البحر كله في تطبيق واحد", d: "ملاحة وطقس البحر وسجل صيد وسونار وأمان للقوارب الصغيرة. مجاني، لأندرويد.", j: "انضم إلى المختبرين", pr: "الخصوصية", te: "الشروط", o: "كان اسم Nav4Fish حتى ديسمبر 2026: Hookpoint." },
+  ru: { n: "Русский", m: "Плыви. Находи. Лови.", s: "Всё море в одном приложении", d: "Навигация, морская погода, журнал уловов, эхолот и безопасность для небольших лодок. Бесплатно, для Android.", j: "Стать тестировщиком", pr: "Конфиденциальность", te: "Условия", o: "До декабря 2026 года Nav4Fish называлось Hookpoint." }
+};
+function show(k) {
+  const t = T[k]; document.documentElement.lang = k; document.documentElement.dir = k === "he" || k === "ar" ? "rtl" : "ltr";
+  for (const i of ["m", "s", "d", "j", "pr", "te", "o"]) document.getElementById(i).textContent = t[i];
+  document.getElementById("l").replaceChildren(...Object.keys(T).map(x => { const b = document.createElement("button"); b.textContent = T[x].n; b.className = x === k ? "on" : ""; b.onclick = () => show(x); return b; }));
+}
+const l = (navigator.language || "en").slice(0, 2).replace("iw", "he"); show(T[l] ? l : "en");
+</script>
 </body>
 </html>
