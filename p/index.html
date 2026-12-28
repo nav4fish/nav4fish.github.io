@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Nav4Fish</title>
+<link rel="icon" href="/logo.png">
+<style>
+  body { font-family: 'Segoe UI', Arial, system-ui, sans-serif; background: #0b1b2e; color: #e8f1fb; margin: 0; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  h1 img { width: 46px; height: 46px; border-radius: 11px; }
+  .open { display: block; text-align: center; background: #0e7490; color: #fff; font-weight: 800; font-size: 18px;
+          padding: 14px; border-radius: 14px; text-decoration: none; margin: 0 0 18px; }
+  .card { background: #13294a; border-radius: 14px; padding: 14px; margin: 0 0 12px; }
+  .name { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+  .pos { direction: ltr; text-align: right; color: #a9c1da; font-size: 15px; margin: 0 0 6px; }
+  .notes { color: #cfe0f2; font-size: 15px; margin: 0 0 8px; }
+  .card a { color: #7cc4ff; font-size: 16px; font-weight: 600; }
+  .hint { color: #a9c1da; font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<h1><img src="/logo.png" alt=""><span id="title">Nav4Fish</span></h1>
+<a id="open" class="open" href="#"></a>
+<div id="list"></div>
+<p id="hint" class="hint"></p>
+<script>
+// 15.52: places shared from Nav4Fish ride after "#" (never sent to the server). With Nav4Fish installed the link
+// opens the app directly; this page is for any other phone or browser: the places with map links, read only here.
+(function () {
+  var he = (navigator.language || "he").toLowerCase().indexOf("he") === 0;
+  if (!he) { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }
+  function t(h, e) { return he ? h : e; }
+  var code = decodeURIComponent(location.hash.replace(/^#/, ""));
+  var open = document.getElementById("open");
+  var list = document.getElementById("list");
+  var hint = document.getElementById("hint");
+  open.textContent = t("📲 פתח ב-Nav4Fish", "📲 Open in Nav4Fish");
+  open.href = "intent://p?c=" + (/^HP1:[A-Za-z0-9_-]+$/.test(code) ? code : "") + "#Intent;scheme=hookpoint;package=com.yaronel.perfectfisherman;end";
+  hint.textContent = t("אין לך Nav4Fish? המיקומים למעלה נפתחים בכל אפליקציית מפות.",
+                       "No Nav4Fish? The places above open in any map app.");
+  var m = /^HP1:([A-Za-z0-9_-]+)$/.exec(code);
+  if (!m || typeof DecompressionStream === "undefined") { show(""); return; }
+  var b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  var bytes;
+  try { bytes = Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); } catch (e) { show(""); return; }
+  var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  new Response(stream).text().then(show, function () { show(""); });
+
+  function show(text) {
+    var count = 0;
+    text.split("\n").forEach(function (line) {
+      line = line.trim();
+      if (line.indexOf("PV-LOC:") !== 0) return;
+      var p = line.substring(7).split("|");
+      var lat = parseFloat(p[0]), lon = parseFloat(p[1]);
+      if (!(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180)) return;
+      count++;
+      var card = el("div", "card");
+      card.appendChild(el("div", "name", p[4] || t("מיקום " + count, "Place " + count)));
+      card.appendChild(el("div", "pos", lat.toFixed(5) + ", " + lon.toFixed(5)));
+      if (p[5]) card.appendChild(el("div", "notes", p[5]));
+      var a = el("a", null, t("📍 פתח במפות", "📍 Open in Maps"));
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + lat.toFixed(5) + "," + lon.toFixed(5);
+      a.rel = "noopener noreferrer";
+      if (!firstMap) firstMap = a.href;
+      card.appendChild(a);
+      list.appendChild(card);
+    });
+    document.getElementById("title").textContent = count === 0 ? "Nav4Fish"
+      : count === 1 ? t("מיקום מ-Nav4Fish", "A place from Nav4Fish")
+      : t("" + count + " מיקומים מ-Nav4Fish", "" + count + " places from Nav4Fish");
+    if (count === 0) {
+      open.style.display = "none";
+      hint.textContent = t("הקישור לא שלם. בקש מהשולח לשתף שוב.", "The link is incomplete. Ask the sender to share again.");
+    }
+    // 15.55 (Yaron 06/12): one place and no Nav4Fish (with the app the link never reaches this page): straight to
+    // Google Maps after a moment, with a way to stay here.
+    if (count === 1 && firstMap) {
+      var stay = false;
+      var note = el("p", "hint", t("פותח בגוגל מפות… ", "Opening Google Maps… "));
+      var keep = el("a", null, t("להישאר כאן", "Stay here"));
+      keep.href = "#"; keep.style.color = "#7cc4ff";
+      keep.onclick = function (ev) { ev.preventDefault(); stay = true; note.textContent = ""; };
+      note.appendChild(keep);
+      list.insertBefore(note, list.firstChild);
+      setTimeout(function () { if (!stay) location.replace(firstMap); }, 1500);
+    }
+  }
+  var firstMap = null;
+  // Text only (names and notes come from the link, never as HTML)
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+})();
+</script>
+</body>
+</html>
