@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "updated": "2026-12-23",
+  "zones": [
+    {
+      "id": "il_med",
+      "ring": [33.08,35.25, 33.08,33.90, 32.00,33.60, 31.75,34.10, 31.61,34.49, 31.55,34.60, 31.55,34.80, 32.00,34.98, 32.50,35.10],
+      "source": { "he": "רשות הטבע והגנים", "en": "Israel Nature and Parks Authority", "ar": "سلطة الطبيعة والحدائق في إسرائيل", "ru": "Управление природы и парков Израиля" },
+      "url": "https://www.parks.org.il/article/fish-length/",
+      "checked": "2026-12-23",
+      "reviewBy": "2027-12-31",
+      "minCm": {
+        "11": ["Pagellus erythrinus", "Oblada melanurus", "Lithognathus mormyrus", "Boops boops", "Diplodus sargus", "Diplodus cervinus", "Diplodus annularis", "Mullus barbatus", "Mullus surmuletus", "Upeneus moluccensis", "Trachurus mediterraneus", "Trachurus trachurus", "Alepes djedaba", "Sardinella aurita", "Sardinella maderensis", "Dussumieria acuta"],
+        "15": ["Sparus aurata", "Dentex gibbosus", "Pagrus caeruleostictus", "Pagrus pagrus", "Merluccius merluccius", "Solea solea", "Solea vulgaris", "Saurida undosquamis"],
+        "20": ["Mugil cephalus", "Chelon auratus", "Chelon saliens", "Chelon labrosus", "Chelon ramada", "Sphyraena sphyraena", "Sphyraena chrysotaenia", "Sphyraena pinguis"],
+        "30": ["Polyprion americanus", "Scomberomorus commerson"],
+        "40": ["Argyrosomus regius", "Epinephelus marginatus", "Mycteroperca rubra", "Epinephelus aeneus"],
+        "70": ["Thunnus thynnus"]
+      },
+      "protected": ["Epinephelus costae"],
+      "protectedWords": ["כריש", "כרישים", "טריגון", "גיטרן", "לובסטר", "shark", "stingray", "guitarfish", "lobster", "قرش", "акула", "скат", "омар"],
+      "notes": [
+        { "he": "מכסה: עד 5 ק\"ג דגים, או שני דגים גדולים.", "en": "Bag limit: up to 5 kg of fish, or two large fish.", "ar": "الحد المسموح: حتى 5 كغ من السمك، أو سمكتان كبيرتان.", "ru": "Норма вылова: до 5 кг рыбы или две крупные рыбы." },
+        { "he": "באביב יש תקופת רבייה שבה הדיג אסור, עד 90 יום בין 1 במרץ ל-1 ביולי. התאריכים נקבעים בכל שנה.", "en": "In spring fishing is banned for the breeding season, up to 90 days between 1 March and 1 July. The dates are set every year.", "ar": "في الربيع يُمنع الصيد في موسم التكاثر، حتى 90 يومًا بين 1 مارس و1 يوليو. تُحدَّد التواريخ كل سنة.", "ru": "Весной на время нереста рыбалка запрещена: до 90 дней между 1 марта и 1 июля. Даты назначают каждый год." },
+        { "he": "לדיג מסירה צריך רישיון דיג.", "en": "Fishing from a boat needs a fishing licence.", "ar": "الصيد من قارب يحتاج إلى رخصة صيد.", "ru": "Для рыбалки с лодки нужна лицензия." }
+      ]
+    },
+    {
+      "id": "il_eilat",
+      "ring": [29.490,34.895, 29.500,34.932, 29.535,34.960, 29.552,34.970, 29.565,34.960, 29.565,34.930, 29.510,34.905],
+      "source": { "he": "רשות הטבע והגנים", "en": "Israel Nature and Parks Authority", "ar": "سلطة الطبيعة والحدائق في إسرائيل", "ru": "Управление природы и парков Израиля" },
+      "url": "https://www.parks.org.il/article/eilat-fishing",
+      "checked": "2026-12-23",
+      "reviewBy": "2027-12-31",
+      "always": { "he": "באילת כל הדגים מוגנים, חוץ ממשפחות שמופיעות ברשימה הרשמית. מסירה: רק במרחק של יותר מ-300 מ' מהחוף. לבדוק באתר לפני שדגים.", "en": "In Eilat all fish are protected, except the families on the official list. From a boat: only more than 300 m from the shore. Check the site before fishing.", "ar": "في إيلات جميع الأسماك محمية، ما عدا العائلات المذكورة في القائمة الرسمية. من القارب: فقط على بُعد أكثر من 300 م من الشاطئ. راجع الموقع قبل الصيد.", "ru": "В Эйлате охраняются все рыбы, кроме семейств из официального списка. С лодки: только дальше 300 м от берега. Проверьте на сайте до рыбалки." }
+    }
+  ],
+  "areas": [
+    { "id": "Yam Rosh HaNikra-Akhziv Nature Reserve", "status": "banned", "url": "https://www.parks.org.il/article/mediterranean-sea-fishing-regulations/", "checked": "2026-12-23" },
+    { "id": "Yam-Shikma Nature Reserve", "status": "banned", "url": "https://www.parks.org.il/article/mediterranean-sea-fishing-regulations/", "checked": "2026-12-23" },
+    { "id": "Dor HaBonim Sea Nature Reserve", "status": "banned", "url": "https://www.parks.org.il/article/mediterranean-sea-fishing-regulations/", "checked": "2026-12-23" },
+    { "id": "Yam Gador Nature Reserve", "status": "banned", "url": "https://www.parks.org.il/article/mediterranean-sea-fishing-regulations/", "checked": "2026-12-23" },
+    { "id": "Shikmona Nature Reserve", "status": "banned", "url": "https://www.parks.org.il/article/mediterranean-sea-fishing-regulations/", "checked": "2026-12-23" },
+    { "id": "Yam Evtah Nature Reserve", "status": "banned", "url": "https://www.parks.org.il/article/mediterranean-sea-fishing-regulations/", "checked": "2026-12-23" },
+    { "id": "Yam Rosh Carmel Nature Reserve", "status": "banned", "url": "https://www.parks.org.il/article/mediterranean-sea-fishing-regulations/", "checked": "2026-12-23" },
+    { "id": "Eilat South Sea Nature Reserve", "status": "banned", "url": "https://www.parks.org.il/article/eilat-fishing", "checked": "2026-12-23" },
+    { "id": "Eilat Coral Sea Nature Reserve", "status": "banned", "url": "https://www.parks.org.il/article/eilat-fishing", "checked": "2026-12-23" },
+    { "id": "Caesarea Sea National Park", "status": "check", "url": "https://www.parks.org.il/article/mediterranean-sea-fishing-regulations/", "checked": "2026-12-23" }
+  ]
+}

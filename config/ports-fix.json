@@ -1,0 +1,22 @@
+{"updated":"2026-12-23","fixes":[
+{"lat":32.1797,"lon":34.8771,"r":60,"of":["fish_shop"],"hide":true},
+{"lat":32.4736,"lon":35.0933,"r":60,"of":["fish_shop"],"hide":true},
+{"lat":29.5511,"lon":34.9624,"r":600,"he":"מרינה אילת","en":"Eilat Marina","phone":"08-6376761","vhf":"11","web":"https://eec.co.il","has":["fuel"],"checked":"2026-12-23"},
+{"lat":29.5155,"lon":34.9263,"r":400,"en":"Almog Beach Marina"},
+{"lat":31.6826,"lon":34.5556,"r":700,"phone":"08-6707100","web":"https://www.chakal.co.il/marina/","has":["hoist","yard","ramp"],"checked":"2026-12-23"},
+{"lat":31.8233,"lon":34.6451,"r":1500,"kind":"harbour","name":"נמל אשדוד","en":"Port of Ashdod","has":["commercial"]},
+{"lat":32.0529,"lon":34.7491,"r":500,"en":"Jaffa Port","phone":"03-6832255","web":"https://www.namalyafo.co.il","checked":"2026-12-23"},
+{"lat":32.0860,"lon":34.7680,"r":600,"en":"Tel Aviv Marina","phone":"03-5272596","vhf":"10","hours":"Su-Th 08:00-20:00; Fr 07:00-14:00; Sa 08:00-20:00","web":"https://www.telaviv-marina.com","has":["fuel","yard"],"checked":"2026-12-23"},
+{"lat":32.1621,"lon":34.7939,"r":700,"phone":"09-9565591","vhf":"11","hours":"Su-Th 08:30-16:00; Fr 08:00-12:00","has":["hoist","yard"],"checked":"2026-12-23"},
+{"lat":32.5372,"lon":34.9015,"r":500,"name":"מעגן הדייגים ג'סר א-זרקא","en":"Jisr az-Zarqa fishing harbour","has":["fishing"]},
+{"lat":32.8056,"lon":35.0306,"r":400,"name":"מעגנת שביט, הקישון","en":"Shavit Marina, Kishon"},
+{"lat":32.8193,"lon":35.0126,"r":1500,"kind":"harbour","drop":["phone"],"has":["commercial"]},
+{"lat":32.9195,"lon":35.0698,"r":500,"name":"נמל הדייגים עכו","en":"Acre fishing port and marina","phone":"04-9956735","vhf":"8","hours":"Su-Th 09:00-16:00","web":"https://akko-port.org.il","has":["fishing"],"checked":"2026-12-23"},
+{"lat":33.0127,"lon":35.0890,"r":500,"name":"מעגנת נהריה","en":"Nahariya anchorage","has":["ask"]},
+{"lat":32.7904,"lon":35.5433,"r":400,"name":"נמל לידו כנרת, טבריה","en":"Lido Kinneret harbour, Tiberias"},
+{"lat":32.7848,"lon":35.6359,"r":500,"name":"מעגנת עין גב","en":"Ein Gev harbour","has":["ask"]},
+{"lat":32.4267,"lon":34.7836,"r":800,"of":["anchorage"],"hide":true},
+{"lat":29.4662,"lon":34.9780,"r":1500,"has":["commercial"]},
+{"lat":31.5262,"lon":34.4304,"r":2500,"has":["closed"]},
+{"lat":31.3995,"lon":34.3032,"r":2500,"has":["closed"]}
+]}
