@@ -1,10 +1,12 @@
 {
   "version": 1,
-  "about": "Links the Nav4Fish app reads at start (once a day). videoGuides: app language code -> YouTube playlist id. A language without an entry opens the channel.",
-  "channel": "https://www.youtube.com/@nav4fish",
-  "videoGuides": {},
+  "about": "Links the Nav4Fish app reads at start (once a day). videoGuides: app language code -> YouTube playlist id. A language without an entry opens the channel. Until the store launch the videos are unlisted, so the channel and the YouTube button open the playlist too; on launch day put https://www.youtube.com/@nav4fish back in both.",
+  "channel": "https://www.youtube.com/playlist?list=PLcT-OJUiuvGU",
+  "videoGuides": {
+    "he": "PLcT-OJUiuvGU"
+  },
   "social": {
-    "youtube": "https://www.youtube.com/@nav4fish",
+    "youtube": "https://www.youtube.com/playlist?list=PLcT-OJUiuvGU",
     "instagram": "https://www.instagram.com/nav4fish/",
     "tiktok": "https://www.tiktok.com/@nav4fish"
   }
