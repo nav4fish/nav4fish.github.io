@@ -1,10 +1,11 @@
 {
   "version": 1,
-  "about": "Links the Nav4Fish app reads at start (once a day). videoGuides: app language code -> YouTube playlist id. A language without an entry opens the channel. Until the store launch the videos are unlisted, so the channel and the YouTube button open the playlist too; on launch day put https://www.youtube.com/@nav4fish back in both.",
+  "about": "Links the Nav4Fish app reads at start (once a day). videoGuides: app language code -> YouTube playlist id. A language without an entry opens the channel. Until the store launch the videos are unlisted, so the channel and the YouTube button open the playlist too; on launch day put https://www.youtube.com/@nav4fish back in both. satelliteMonthly: satellite pictures a month for each user from the shared free Esri account (50 or more); 2,000,000 divided by it = users that can all use it up.",
   "channel": "https://www.youtube.com/playlist?list=PLcT-OJUiuvGU",
   "videoGuides": {
     "he": "PLcT-OJUiuvGU"
   },
+  "satelliteMonthly": 1000,
   "social": {
     "youtube": "https://www.youtube.com/playlist?list=PLcT-OJUiuvGU",
     "instagram": "https://www.instagram.com/nav4fish/",
