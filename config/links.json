@@ -6,6 +6,11 @@
     "he": "PLcT-OJUiuvGU"
   },
   "shipsTest": ["7b06f3b363af"],
+  "weather": {
+    "air": "https://open-meteo-1053566692795.us-west1.run.app",
+    "sea": "https://open-meteo-1053566692795.us-west1.run.app",
+    "test": ["7b06f3b363af", "ea0e34390bdb", "7ee1a692bade"]
+  },
   "satelliteMonthly": 1000,
   "social": {
     "youtube": "https://www.youtube.com/playlist?list=PLcT-OJUiuvGU",
